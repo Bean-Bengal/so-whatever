@@ -346,26 +346,29 @@ function bar(a,b,c,d){ return a+' - - - '+b+' - - - '+c+' - - - '+d+' - - - '; }
 function rep(s,n){ var o=''; for(var i=0;i<n;i++) o+=s; return o; }
 var rest = '. . . . . . . . . . . . . . . . ';
 
-// D dorian walk, 8 bars, repeats to fill 16
 var walkD = bar('1','2','3','5') + bar('6','5','3','2') + bar('1','3','5','4') + bar('3','2','1','5,')
           + bar('4','5','6','5') + bar('3','2','1','2') + bar('3','5','4','3') + bar('2','1','5,','7,');
-// E flat dorian walk, 8 bars, by note names
 var walkE = bar('Eb2','F2','Gb2','Bb2') + bar('C3','Bb2','Gb2','F2') + bar('Eb2','Gb2','Bb2','Ab2') + bar('Gb2','F2','Eb2','Bb1')
           + bar('Ab2','Bb2','C3','Bb2') + bar('Gb2','F2','Eb2','F2') + bar('Gb2','Bb2','Ab2','Gb2') + bar('F2','Eb2','Bb1','Db2');
 
-// stacked fourths, two-bar comp, no chord changes
 var fD = 'E3+A3+D4+G4+B4';
 var fE = 'F3+Bb3+Eb4+Ab4+C5';
 function comp(f){
   return f+' - - - - - - . . . . . . . . . ' + '. . . . . . '+f+' - - - . . . . . . ';
 }
 
-// horn: eight rests, then a slow line
 var hornLine = '5 - - - - - - - 3 - - - 4 - - - ' + '2 - - - - - - - . . . . . . . . '
              + '5 - - - - - - - 6 - - - 5 - - - ' + '1 - - - - - - - - - - - . . . . ';
 var hornC = rep(rest,8) + hornLine + hornLine;
 
+// high bell: sparse notes
+var bellD = "1' . . . . . . . . . 5 . . . . . " + rep(rest,1) + "3' . . . . . . . . . . . . . . . " + rep(rest,1);
+var bellE = "Bb5 . . . . . . . . . . . Eb5 . . . " + rep(rest,1);
+var padD = rep('1 - - - - - - - - - - - - - - - 7, - - - - - - - - - - - - - - - ',8);
+var padE = rep('Eb3 - - - - - - - - - - - - - - - ',8);
+
 var drumsA = ['h...h.h.h...h.h.', '....r.......r...', 'k.......k.......'];
+var drumsC = ['h.h.h.h.h.h.h.h.', '....r.......r...', 'k.......k.......', '....s.......s...'];
 
 Kit.music({
   title: 'So Whatever', by: 'Bean', kind: 'a song',
@@ -375,14 +378,16 @@ Kit.music({
   cover: { drawing: 12 },
   parts: {
     drums: { inst: 'drums', vol: 0.6, human: 0.5 },
-    bass: { inst: 'upright', octave: 2, vol: 0.9, human: 0.4 },
+    bass: { inst: 'upright', octave: 2, vol: 0.8, human: 0.4 },
     piano: { inst: 'piano', octave: 3, vol: 0.5, pan: -0.25, verb: 0.3, human: 0.5 },
-    horn: { inst: 'brass', octave: 4, vol: 0.55, pan: 0.25, verb: 0.5 }
+    horn: { inst: 'brass', octave: 4, vol: 0.6, pan: 0.25, verb: 0.5 },
+    bell: { inst: 'bell', octave: 5, vol: 0.45, pan: 0.4, verb: 0.6, delay: 0.3 },
+    pad: { inst: 'pad', octave: 3, vol: 0.3, pan: 0.1, verb: 0.5 }
   },
   sections: {
-    A: { drums: drumsA, bass: walkD + walkD, piano: rep(comp(fD),8) },
-    B: { drums: drumsA, bass: walkE, piano: rep(comp(fE),4) },
-    C: { drums: drumsA, bass: walkD + walkD, piano: rep(comp(fD),8), horn: hornC }
+    A: { drums: ['h...h.h.h...h.h.', 'k.......k.......'], bass: walkD + walkD, piano: rep(rest,4) + rep(comp(fD),6), bell: rep(bellD,8) },
+    B: { drums: drumsA, bass: walkE, piano: rep(comp(fE),4), bell: rep(bellE,8), pad: padE },
+    C: { drums: drumsC, bass: walkD + walkD, piano: rep(comp(fD),8), horn: hornC, bell: rep(bellD,8), pad: padD }
   },
   song: ['A','B','C']
 });
